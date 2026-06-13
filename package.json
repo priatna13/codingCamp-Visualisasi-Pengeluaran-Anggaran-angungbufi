@@ -1,0 +1,23 @@
+{
+  "name": "visualisasi-pengeluaran-anggaran",
+  "version": "1.0.0",
+  "description": "Aplikasi web untuk melacak pengeluaran harian dengan visualisasi data yang interaktif",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Buka file index.html di browser'",
+    "test": "echo 'Tidak ada test yang diperlukan sesuai spesifikasi'"
+  },
+  "keywords": [
+    "expense-tracker",
+    "budget-visualization",
+    "personal-finance",
+    "javascript",
+    "chartjs"
+  ],
+  "author": "RevoU Student",
+  "license": "MIT",
+  "dependencies": {
+    "chart.js": "^4.4.1"
+  },
+  "devDependencies": {}
+}

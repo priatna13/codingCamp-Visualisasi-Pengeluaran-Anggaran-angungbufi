@@ -1,0 +1,45 @@
+{
+  "sampleTransactions": [
+    {
+      "id": "1",
+      "name": "Makan Siang",
+      "amount": 45000,
+      "category": "Makanan",
+      "date": "13/06/2024"
+    },
+    {
+      "id": "2",
+      "name": "Bensin Motor",
+      "amount": 30000,
+      "category": "Transportasi",
+      "date": "13/06/2024"
+    },
+    {
+      "id": "3",
+      "name": "Nonton Bioskop",
+      "amount": 75000,
+      "category": "Hiburan",
+      "date": "12/06/2024"
+    },
+    {
+      "id": "4",
+      "name": "Sarapan Pagi",
+      "amount": 25000,
+      "category": "Makanan",
+      "date": "12/06/2024"
+    },
+    {
+      "id": "5",
+      "name": "Gojek",
+      "amount": 35000,
+      "category": "Transportasi",
+      "date": "11/06/2024"
+    }
+  ],
+  "categories": ["Makanan", "Transportasi", "Hiburan", "Belanja", "Kesehatan"],
+  "suggestedLimits": {
+    "daily": 100000,
+    "weekly": 500000,
+    "monthly": 2000000
+  }
+}

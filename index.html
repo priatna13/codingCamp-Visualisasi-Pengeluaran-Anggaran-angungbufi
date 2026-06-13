@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualisasi Pengeluaran & Anggaran</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-pie"></i> Visualisasi Pengeluaran & Anggaran</h1>
+            <p class="subtitle">Lacak pengeluaran harian Anda dengan mudah</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="balance-section">
+                <div class="balance-card">
+                    <h2><i class="fas fa-wallet"></i> Saldo Total</h2>
+                    <div class="balance-amount" id="totalBalance">Rp 0</div>
+                    <p class="balance-info">Total semua pengeluaran</p>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="form-section">
+                    <div class="card">
+                        <h2><i class="fas fa-plus-circle"></i> Tambah Transaksi Baru</h2>
+                        <form id="expenseForm">
+                            <div class="form-group">
+                                <label for="itemName"><i class="fas fa-tag"></i> Nama Barang</label>
+                                <input type="text" id="itemName" placeholder="Contoh: Makan Siang" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="itemAmount"><i class="fas fa-money-bill-wave"></i> Jumlah (Rp)</label>
+                                <input type="number" id="itemAmount" min="1" placeholder="Contoh: 50000" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="itemCategory"><i class="fas fa-filter"></i> Kategori</label>
+                                <select id="itemCategory" required>
+                                    <option value="">Pilih Kategori</option>
+                                    <option value="Makanan">Makanan</option>
+                                    <option value="Transportasi">Transportasi</option>
+                                    <option value="Hiburan">Hiburan</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Tambah Transaksi
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="card">
+                        <h2><i class="fas fa-chart-pie"></i> Distribusi Pengeluaran</h2>
+                        <div class="chart-container">
+                            <canvas id="expenseChart"></canvas>
+                        </div>
+                        <div class="chart-summary" id="chartSummary">
+                            <p>Belum ada data untuk ditampilkan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="transactions-section">
+                <div class="card">
+                    <h2><i class="fas fa-history"></i> Daftar Transaksi</h2>
+                    <div class="transactions-header">
+                        <span>Total: <span id="transactionCount">0</span> transaksi</span>
+                        <div class="sort-options">
+                            <button class="btn-sort" id="sortByAmount"><i class="fas fa-sort-amount-down"></i> Sortir Jumlah</button>
+                            <button class="btn-sort" id="sortByCategory"><i class="fas fa-sort-alpha-down"></i> Sortir Kategori</button>
+                        </div>
+                    </div>
+                    <div class="transactions-list" id="transactionsList">
+                        <div class="empty-state">
+                            <i class="fas fa-receipt fa-3x"></i>
+                            <p>Belum ada transaksi</p>
+                            <p>Tambahkan transaksi pertama Anda!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <div class="card">
+                    <h2><i class="fas fa-star"></i> Fitur Tambahan</h2>
+                    <div class="features-grid">
+                        <div class="feature">
+                            <h3><i class="fas fa-moon"></i> Mode Gelap</h3>
+                            <div class="theme-toggle">
+                                <label class="switch">
+                                    <input type="checkbox" id="darkModeToggle">
+                                    <span class="slider"></span>
+                                </label>
+                                <span>Matikan/Nyalakan</span>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Batas Pengeluaran</h3>
+                            <div class="limit-input">
+                                <input type="number" id="expenseLimit" placeholder="Masukkan batas (Rp)">
+                                <button class="btn-small" id="setLimitBtn">Atur</button>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <h3><i class="fas fa-plus-square"></i> Kategori Kustom</h3>
+                            <div class="custom-category">
+                                <input type="text" id="newCategory" placeholder="Nama kategori baru">
+                                <button class="btn-small" id="addCategoryBtn">Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 Visualisasi Pengeluaran & Anggaran | Dibuat dengan <i class="fas fa-heart"></i> untuk RevoU</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
